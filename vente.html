@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultats de recherche | Immo Ngaliema</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-900 text-white px-8 py-6">
+        <div class="font-bold text-xl">Immo Ngaliema - Résultats</div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <h1 class="text-2xl font-bold mb-6">Biens trouvés pour votre recherche :</h1>
+        
+        <div id="result-info" class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <p id="criteres" class="text-lg text-gray-700"></p>
+        </div>
+
+        <div id="liste-biens" class="text-gray-500">
+            Chargement des annonces en cours...
+        </div>
+        
+        <a href="index.html" class="inline-block mt-8 text-blue-600 hover:underline">← Retour à l'accueil</a>
+    </main>
+
+    <script>
+        // Fonction pour lire les paramètres dans l'URL
+        function getParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const commune = urlParams.get('commune');
+            const type = urlParams.get('type');
+            const budget = urlParams.get('budget');
+            
+            const affichage = document.getElementById('criteres');
+            affichage.innerHTML = `Localisation : <strong>${commune}</strong> | Type : <strong>${type}</strong> | Budget Max : <strong>${budget || 'Non précisé'}$</strong>`;
+        }
+        
+        // Exécuter la fonction au chargement
+        window.onload = getParams;
+    </script>
+</body>
+</html>
